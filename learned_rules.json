@@ -23,14 +23,14 @@
    "overdue",
    "critical",
    "appraisal",
+   "report",
    "voyage",
    "erp",
    "port",
-   "report",
    "vessels",
    "call",
    "activity",
-   "vessel"
+   "reports"
   ],
   "domains": [
    "sparkyemail.com",
@@ -47,19 +47,19 @@
   "learned": [
    "oct",
    "noon",
-   "nov",
    "files",
    "missing",
+   "nov",
    "onboard",
-   "svsm",
    "issue",
    "rlmg",
    "report",
-   "sspl",
-   "ingl",
-   "sss",
    "order",
-   "culsm"
+   "emails",
+   "client",
+   "svsm",
+   "sspl",
+   "ingl"
   ],
   "domains": []
  },
@@ -84,20 +84,23 @@
  },
  "Project": {
   "folder": "_Followup-up/__Project",
-  "samples": 14,
+  "samples": 16,
   "strong": [
    "project"
   ],
   "learned": [
    "recurring",
+   "added",
    "meru",
    "chem",
-   "added",
    "portal",
    "issues",
    "jot",
-   "vessel",
+   "training",
    "system",
+   "pms",
+   "vessel",
+   "bill",
    "cul",
    "joterp"
   ],
@@ -112,19 +115,19 @@
   "learned": [
    "notes",
    "delivery",
-   "pms",
    "tranquility",
-   "jot",
-   "system",
+   "pms",
+   "encountered",
    "portal",
-   "qms",
+   "jot",
    "issue",
-   "job",
+   "system",
+   "qms",
    "report",
-   "vessel",
+   "job",
+   "cul",
    "noon",
-   "module",
-   "unable"
+   "overdue"
   ],
   "domains": []
  },
@@ -153,73 +156,77 @@
  },
  "Crew": {
   "folder": "_Followup-up/__Crew",
-  "samples": 33,
+  "samples": 36,
   "strong": [
    "crew"
   ],
   "learned": [
+   "crew",
    "sign",
    "cash",
-   "crew",
-   "issue",
    "report",
+   "issue",
+   "evaluation",
+   "jot",
    "rest",
    "portage",
    "hour",
-   "jot",
    "bill",
-   "unable"
+   "unable",
+   "joterp",
+   "request"
   ],
   "domains": []
  },
  "Purchase": {
   "folder": "_Followup-up/__Purchase",
-  "samples": 27,
+  "samples": 39,
   "strong": [
    "purchase"
   ],
   "learned": [
+   "add",
    "inventory",
    "dmra",
+   "delivery",
    "lub",
    "oil",
+   "note",
    "sot",
-   "delivery",
    "springvalley",
-   "requisition",
-   "dec",
-   "sally",
    "purchase",
-   "jot",
    "invoice",
-   "issue",
-   "report"
+   "order",
+   "ogba",
+   "dec",
+   "error"
   ],
   "domains": []
  },
  "IT & Onboard": {
   "folder": "_Followup-up/__IT & Onboard",
-  "samples": 17,
+  "samples": 27,
   "strong": [
    "onboard"
   ],
   "learned": [
+   "impa",
    "packet",
+   "prsm",
+   "imelda",
+   "implementation",
    "missing",
    "office",
    "joterp",
    "data",
-   "install",
-   "part",
-   "amani",
-   "jot",
-   "erp"
+   "svsm",
+   "jot"
   ],
   "domains": []
  },
  "Missing Files": {
   "folder": "_Followup-up/__Missing Files",
-  "samples": 7,
+  "samples": 6,
   "strong": [
    "files",
    "missing"
@@ -228,10 +235,7 @@
    "files",
    "onboard",
    "missing",
-   "volta",
-   "royalmarine",
-   "related",
-   "found"
+   "flores"
   ],
   "domains": []
  },
@@ -244,11 +248,11 @@
   ],
   "learned": [
    "hseq",
-   "svsm",
    "jot",
-   "unable",
+   "svsm",
    "cul",
-   "erp"
+   "erp",
+   "unable"
   ],
   "domains": []
  },
@@ -258,22 +262,25 @@
   "strong": [],
   "learned": [
    "synchronizer",
+   "impa",
+   "prsm",
+   "imelda",
    "ver",
-   "upgrade",
-   "jot",
+   "implementation",
    "sign",
-   "nov",
-   "off",
    "import",
-   "voy",
-   "deletion",
+   "upgrade",
+   "packet",
+   "jot",
+   "optimization",
+   "pms",
    "export",
-   "reminder",
-   "correction",
-   "pending",
-   "bitu"
+   "off"
   ],
-  "domains": []
+  "domains": [
+   "hknssm.com",
+   "stationsatcom.com"
+  ]
  },
  "Notifier mails": {
   "folder": "Notifier mails",
@@ -282,21 +289,21 @@
    "notifier"
   ],
   "learned": [
-   "received",
-   "log",
-   "nov",
-   "file",
-   "springvalley",
    "asml",
+   "nov",
    "notifier",
-   "months",
-   "expiring",
-   "rlmg",
-   "certificate",
-   "noon",
    "email",
    "defect",
-   "files"
+   "rlmg",
+   "noon",
+   "list",
+   "arrival",
+   "expiring",
+   "files",
+   "cullm",
+   "rate",
+   "imported",
+   "exch"
   ],
   "domains": []
  },
@@ -315,11 +322,11 @@
    "sss",
    "missing",
    "onboard",
-   "svsm",
    "rlmg",
    "cul",
    "packet",
    "ace",
+   "huangpu",
    "mdl",
    "kamran"
   ],
