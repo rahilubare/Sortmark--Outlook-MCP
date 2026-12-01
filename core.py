@@ -105,8 +105,9 @@ def set_department(email_id: str, dept: str):
         if c.execute("UPDATE emails SET department=?, routed_by='manual', pushed=0 WHERE id=?", (dept, email_id)).rowcount == 0:
             raise ValueError("Email not found. Call sync first or check the id.")
 
-def list_emails(department: str | None = None, limit: int = 50, offset: int = 0, q: str | None = None) -> dict:
+def list_emails(department: str | None = None, limit: int = 50, offset: int = 0, q: str | None = None, source: str | None = None) -> dict:
     where, args = [], []
+    if source in ("folder", "auto", "manual"): where.append("routed_by = ?"); args.append(source)
     if department: where.append("department = ?"); args.append(department)
     if q:
         where.append("(subject LIKE ? OR sender LIKE ? OR sender_name LIKE ? OR preview LIKE ?)"); args += [f"%{q}%"] * 4
@@ -118,7 +119,17 @@ def list_emails(department: str | None = None, limit: int = 50, offset: int = 0,
 def stats() -> dict:
     with _db() as c:
         counts = {r[0]: r[1] for r in c.execute("SELECT department, COUNT(*) FROM emails GROUP BY department")}
-    return {"counts": counts, "total": sum(counts.values()), "departments": departments()}
+        manual = c.execute("SELECT COUNT(*) FROM emails WHERE routed_by='manual'").fetchone()[0]
+    return {"counts": counts, "total": sum(counts.values()), "manual": manual, "departments": departments()}
+
+def activity(days: int = 14) -> dict:
+    """Emails received per day (zero-filled) and the busiest departments over the same period."""
+    from datetime import date, timedelta
+    span = [(date.today() - timedelta(d)).isoformat() for d in range(days - 1, -1, -1)]
+    with _db() as c:
+        per = dict(c.execute("SELECT substr(received,1,10), COUNT(*) FROM emails WHERE substr(received,1,10) >= ? GROUP BY 1", (span[0],)).fetchall())
+        dep = c.execute("SELECT department, COUNT(*) FROM emails WHERE substr(received,1,10) >= ? GROUP BY 1 ORDER BY 2 DESC LIMIT 6", (span[0],)).fetchall()
+    return {"days": [{"date": d, "count": per.get(d, 0)} for d in span], "departments": [{"name": n, "count": k} for n, k in dep]}
 
 # ---------- routing rules (learned from your folders; custom_rules.json is optional) ----------
 def _words(s: str) -> list[str]:

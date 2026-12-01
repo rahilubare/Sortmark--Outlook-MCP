@@ -1,0 +1,45 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--surface:#fff;--ink:#17181a;--ink2:#5b5e66;--ink3:#6b6e76;--line:rgba(23,24,26,.1);--accent:#b4311f;color-scheme:light dark}
+:root.dark{--surface:#1a1b1e;--ink:#ececee;--ink2:#a2a5ad;--ink3:#8a8d95;--line:rgba(236,236,238,.1);--accent:#e4705f}
+body{margin:0;padding:8px;background:transparent;color:var(--ink);font:400 14px/20px system-ui,"Segoe UI",sans-serif}
+h2{margin:0 0 12px;font-size:14px;font-weight:500}p{color:var(--ink2)}
+.r{display:grid;grid-template-columns:8px 1fr auto;gap:0 12px;align-items:center;padding:8px 12px;background:var(--surface);border:1px solid var(--line);border-radius:8px;margin-bottom:4px;position:relative}
+.d{grid-row:1/3;width:8px;height:8px;border-radius:50%;background:hsl(var(--h) 38% 52%)}
+.s{grid-column:2;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.m{grid-column:2;color:var(--ink3);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+select{grid-column:3;grid-row:1/3;max-width:148px;height:32px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:inherit;font:inherit;font-size:13px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.stamp{position:absolute;right:12px;top:4px;padding:0 8px;border:1.5px solid var(--accent);border-radius:4px;background:var(--surface);color:var(--accent);font-weight:600;transform:rotate(-4deg);animation:st 1.6s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes st{0%{opacity:0;transform:scale(1.15) rotate(-4deg)}12%{opacity:1;transform:scale(1) rotate(-4deg)}82%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.stamp{animation:none}}
+</style>
+<h2 id="h">Mail</h2><div id="l"></div><p id="e" hidden></p>
+<script type="module">
+/*__EXT_APPS_BUNDLE__*/
+const { App } = globalThis.ExtApps, $ = (i) => document.getElementById(i);
+const hue = (s) => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 360; return h };
+const app = new App({ name: "MailRouterInbox", version: "1.0.0" }, {}, { autoResize: true });
+const theme = (c) => document.documentElement.classList.toggle("dark", c?.theme === "dark");
+function render(d) {
+  $("h").textContent = (d.department || "All mail") + (d.query ? ` matching "${d.query}"` : "");
+  const l = $("l"); l.replaceChildren(); $("e").hidden = d.emails.length > 0;
+  $("e").textContent = "No mail matches. Try another department or a different search.";
+  for (const e of d.emails) {
+    const r = document.createElement("div"); r.className = "r"; r.style.setProperty("--h", hue(e.department));
+    const s = document.createElement("div"); s.className = "s"; s.textContent = e.subject || "(no subject)";
+    const m = document.createElement("div"); m.className = "m"; m.textContent = (e.sender_name || e.sender || "Unknown sender") + " - " + (e.preview || "");
+    const sel = document.createElement("select"); sel.setAttribute("aria-label", "Route to department");
+    for (const n of d.departments) { const o = document.createElement("option"); o.value = o.textContent = n; o.selected = n === e.department; sel.append(o) }
+    sel.onchange = async () => {
+      const res = await app.callServerTool({ name: "route_email", arguments: { email_id: e.id, department: sel.value } });
+      if (res.isError) { sel.value = e.department; return }
+      e.department = sel.value; r.style.setProperty("--h", hue(sel.value));
+      const st = document.createElement("span"); st.className = "stamp"; st.textContent = sel.value; r.append(st);
+    };
+    const dt = document.createElement("i"); dt.className = "d"; r.append(dt, s, sel, m); l.append(r);
+  }
+}
+app.ontoolresult = ({ content }) => { try { render(JSON.parse(content[0].text)) } catch { $("e").hidden = false; $("e").textContent = "Could not read the mail data." } };
+app.onhostcontextchanged = theme;
+await app.connect(); theme(app.getHostContext());
+</script>

@@ -88,8 +88,11 @@ class RouteBody(BaseModel):
 def stats(): return core.stats()
 
 @app.get("/api/emails", dependencies=[Depends(api_user)])
-def emails(department: str | None = None, q: str | None = None, limit: int = 30, offset: int = 0):
-    return core.list_emails(department, min(max(limit, 1), 200), max(offset, 0), q)
+def emails(department: str | None = None, q: str | None = None, source: str | None = None, limit: int = 30, offset: int = 0):
+    return core.list_emails(department, min(max(limit, 1), 200), max(offset, 0), q, source)
+
+@app.get("/api/activity", dependencies=[Depends(api_user)])
+def activity(): return core.activity(14)
 
 @app.post("/api/route", dependencies=[Depends(api_user)])
 def route(b: RouteBody):  # website-side reroute only; does not touch Outlook

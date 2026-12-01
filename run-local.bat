@@ -6,5 +6,5 @@ if not exist .venv python -m venv .venv
 call .venv\Scripts\activate
 pip install -q -r requirements.txt
 start "Outlook sync" cmd /k "call .venv\Scripts\activate && python agent.py"
-echo Open http://localhost:8001  (login: admin / test123)
-uvicorn web:app --host 127.0.0.1 --port 8001
+echo Open http://localhost:8000  (login: admin / test123)
+uvicorn web:app --host 127.0.0.1 --port 8000

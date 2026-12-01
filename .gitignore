@@ -1,4 +1,13 @@
+# Local data: contains real emails and words learned from your mailbox. Never commit.
 mail.db
+*.db
+*.db-journal
+oauth.db
 learned_rules.json
+custom_rules.json
 .env
-.venv
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.tmp

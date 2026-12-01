@@ -23,10 +23,10 @@
    "overdue",
    "critical",
    "appraisal",
-   "report",
    "voyage",
    "erp",
    "port",
+   "report",
    "vessels",
    "call",
    "activity",
@@ -47,19 +47,19 @@
   "learned": [
    "oct",
    "noon",
+   "nov",
    "files",
    "missing",
-   "nov",
    "onboard",
    "issue",
    "rlmg",
-   "report",
    "order",
-   "emails",
-   "client",
+   "report",
+   "purchase",
    "svsm",
    "sspl",
-   "ingl"
+   "ingl",
+   "sss"
   ],
   "domains": []
  },
@@ -84,25 +84,18 @@
  },
  "Project": {
   "folder": "_Followup-up/__Project",
-  "samples": 16,
+  "samples": 12,
   "strong": [
    "project"
   ],
   "learned": [
-   "recurring",
    "added",
    "meru",
    "chem",
-   "portal",
-   "issues",
-   "jot",
-   "training",
-   "system",
-   "pms",
    "vessel",
-   "bill",
-   "cul",
-   "joterp"
+   "jot",
+   "joterp",
+   "cul"
   ],
   "domains": []
  },
@@ -120,14 +113,14 @@
    "encountered",
    "portal",
    "jot",
-   "issue",
    "system",
    "qms",
-   "report",
+   "issue",
    "job",
+   "report",
+   "entry",
    "cul",
-   "noon",
-   "overdue"
+   "noon"
   ],
   "domains": []
  },
@@ -156,77 +149,77 @@
  },
  "Crew": {
   "folder": "_Followup-up/__Crew",
-  "samples": 36,
+  "samples": 40,
   "strong": [
    "crew"
   ],
   "learned": [
-   "crew",
    "sign",
    "cash",
+   "off",
+   "details",
+   "hour",
+   "crew",
+   "rest",
+   "jot",
    "report",
    "issue",
+   "work",
    "evaluation",
-   "jot",
-   "rest",
    "portage",
-   "hour",
    "bill",
-   "unable",
-   "joterp",
-   "request"
+   "joterp"
   ],
   "domains": []
  },
  "Purchase": {
   "folder": "_Followup-up/__Purchase",
-  "samples": 39,
+  "samples": 43,
   "strong": [
    "purchase"
   ],
   "learned": [
-   "add",
+   "delivery",
    "inventory",
    "dmra",
-   "delivery",
-   "lub",
-   "oil",
+   "add",
+   "zlst",
+   "vsls",
+   "rsv",
    "note",
+   "lub",
+   "buffering",
+   "able",
+   "sally",
+   "upload",
    "sot",
-   "springvalley",
-   "purchase",
-   "invoice",
-   "order",
-   "ogba",
-   "dec",
-   "error"
+   "invoice"
   ],
   "domains": []
  },
  "IT & Onboard": {
   "folder": "_Followup-up/__IT & Onboard",
-  "samples": 27,
+  "samples": 18,
   "strong": [
    "onboard"
   ],
   "learned": [
-   "impa",
    "packet",
-   "prsm",
-   "imelda",
-   "implementation",
    "missing",
    "office",
    "joterp",
    "data",
-   "svsm",
-   "jot"
+   "install",
+   "part",
+   "amani",
+   "jot",
+   "erp"
   ],
   "domains": []
  },
  "Missing Files": {
   "folder": "_Followup-up/__Missing Files",
-  "samples": 6,
+  "samples": 8,
   "strong": [
    "files",
    "missing"
@@ -234,8 +227,7 @@
   "learned": [
    "files",
    "onboard",
-   "missing",
-   "flores"
+   "missing"
   ],
   "domains": []
  },
@@ -250,9 +242,9 @@
    "hseq",
    "jot",
    "svsm",
-   "cul",
    "erp",
-   "unable"
+   "unable",
+   "cul"
   ],
   "domains": []
  },
@@ -261,21 +253,21 @@
   "samples": 150,
   "strong": [],
   "learned": [
-   "synchronizer",
    "impa",
    "prsm",
    "imelda",
-   "ver",
    "implementation",
+   "svsm",
    "sign",
-   "import",
-   "upgrade",
+   "nov",
    "packet",
-   "jot",
-   "optimization",
    "pms",
-   "export",
-   "off"
+   "synchronizer",
+   "off",
+   "proposal",
+   "count",
+   "add",
+   "ver"
   ],
   "domains": [
    "hknssm.com",
@@ -289,21 +281,21 @@
    "notifier"
   ],
   "learned": [
-   "asml",
    "nov",
-   "notifier",
-   "email",
-   "defect",
-   "rlmg",
-   "noon",
-   "list",
-   "arrival",
+   "asml",
    "expiring",
+   "notifier",
+   "next",
    "files",
-   "cullm",
+   "noon",
+   "month",
+   "email",
+   "list",
+   "rlmg",
+   "defect",
    "rate",
-   "imported",
-   "exch"
+   "last",
+   "imported"
   ],
   "domains": []
  },
@@ -323,10 +315,10 @@
    "missing",
    "onboard",
    "rlmg",
-   "cul",
    "packet",
-   "ace",
    "huangpu",
+   "cul",
+   "ace",
    "mdl",
    "kamran"
   ],

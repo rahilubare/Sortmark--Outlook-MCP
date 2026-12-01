@@ -37,9 +37,9 @@
 | 🧠 **Learns your routing rules** | Keywords and sender domains are learned from mail you have already filed, then used to route new Inbox mail. |
 | 🔑 **No Microsoft API, no credentials** | Reads the Outlook app you are already signed in to, using local COM automation. No Azure app, no Graph fees. |
 | 🔄 **Reliable sync** | Reads only new mail, notices when an email is moved or deleted, and retries failed pushes to the website automatically. |
-| 🤖 **MCP server included** | Seven tools let Claude, Cursor and other MCP clients sync, search and reroute mail in plain language. |
+| 🤖 **MCP server included** | Seven local tools, plus a hosted server with sign-in and an inbox widget that works inside claude.ai and ChatGPT. |
 | 🔒 **Secure dashboard** | Signed-cookie login, rate-limited sign-in, XSS-safe rendering of email text, and a token-protected ingest endpoint. |
-| 🔎 **Search and manual override** | Search every email, reroute with one click. Manual routes are never overwritten by automatic ones. |
+| 🔎 **Built for daily triage** | Overview with a 14-day chart, search, filters by how mail was routed, bulk routing, and keyboard shortcuts (`/` search, `j` `k` move, `Esc` clear). Manual routes are never overwritten by automatic ones. |
 
 ## 🧩 How it works
 
@@ -124,7 +124,26 @@ Other MCP clients (Cursor, VS Code and similar) accept the same command and argu
 
 Try asking: *"Sync my mailbox and show me what is new in Crew"* or *"Move the invoice from Northwind to Finance."*
 
-> ⚠️ This server is for **local** MCP clients. Do not expose it to the internet: it has no authentication and can read your mailbox. A hosted, authenticated version for web clients is on the [roadmap](#-roadmap).
+> ⚠️ `mcp_server.py` is for **local** MCP clients only. Do not expose it to the internet: it has no authentication and can read your mailbox. For web clients use the hosted server below.
+
+## ☁️ Hosted MCP server (claude.ai, ChatGPT, Claude Code, Cursor)
+
+`mcp_remote.py` runs next to the website and reads the website's database, so Outlook stays private on your PC and never accepts incoming connections.
+
+1. Edit the values in `run-mcp.sh` (Linux) or `run-mcp.bat` (Windows), run it, and put it behind HTTPS on its own address, for example `https://mcp.example.com`.
+2. Connect a client:
+   - **claude.ai / ChatGPT:** add a custom connector with the URL `https://mcp.example.com/mcp`. A MailRouter sign-in page opens; sign in with your dashboard login and choose *Allow access*. Menu names change, so follow each app's current instructions for custom MCP connectors.
+   - **Claude Code:** `claude mcp add --transport http mailrouter https://mcp.example.com/mcp --header "Authorization: Bearer <MCP_STATIC_TOKEN>"`
+   - **Cursor:** `{"mcpServers": {"mailrouter": {"url": "https://mcp.example.com/mcp", "headers": {"Authorization": "Bearer <MCP_STATIC_TOKEN>"}}}}`
+
+| Tool | What it does |
+|---|---|
+| `list_departments` | Departments with the number of emails in each |
+| `search_emails` | Search by department and words, newest first, short previews only |
+| `route_email` | Move one email to a department |
+| `show_inbox` | Opens an **interactive inbox board inside the chat** (MCP app widget) where you can route emails with a dropdown |
+
+**Security:** OAuth 2.1 with PKCE and dynamic client registration. Tokens are stored hashed and expire (1 hour, refresh up to 30 days). Two permissions: `mail:read` and `mail:route`. Each connection is limited to 60 calls a minute, reroutes are recorded in an `audit` table, and there are no delete or send tools. The static token is for private use by you, not for sharing.
 
 ## 🎯 How routing works
 
@@ -162,13 +181,18 @@ Optional `custom_rules.json` for extra hints:
 | `EXCLUDE_FOLDERS` | empty | Folders to ignore, comma separated |
 | `INCLUDE_FOLDERS` | empty | System folders to include, for example `Sent Items` |
 | `DB_PATH` | `mail.db` | SQLite file |
+| `MCP_PUBLIC_URL` | `http://localhost:8001` | Public HTTPS address of the hosted MCP server |
+| `MCP_STATIC_TOKEN` | empty | Optional bearer token for Claude Code and Cursor |
+| `PORT` | `8001` | Port of the hosted MCP server |
 
 ## 🗂️ Project structure
 
 ```
 outlook-mcp-router/
 ├── core.py            # Outlook reader, folder discovery, learning, routing, sync, push
-├── mcp_server.py      # MCP tools
+├── mcp_server.py      # MCP tools for local clients (stdio)
+├── mcp_remote.py      # hosted MCP server: OAuth, tools, in-chat widget
+├── widgets/           # the inbox widget shown inside AI chats
 ├── agent.py           # background sync loop
 ├── web.py             # FastAPI site: login, dashboard API, ingest endpoint
 ├── pages.py           # login page and dashboard UI
@@ -201,7 +225,7 @@ outlook-mcp-router/
 - [x] Incremental sync with move and delete detection, and retrying pushes
 - [x] Dashboard with login, search and manual routing
 - [x] MCP server with seven tools
-- [ ] Hosted MCP server with authentication, for ChatGPT, claude.ai and other web clients
+- [x] Hosted MCP server with OAuth sign-in and an in-chat inbox widget
 - [ ] Two-way routing: tag or move the email in Outlook from the website
 - [ ] Learn from manual corrections
 - [ ] Faster sync using Outlook new-mail events
