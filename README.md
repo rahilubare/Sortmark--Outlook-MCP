@@ -44,13 +44,13 @@
 ## 🧩 How it works
 
 <p align="center">
-  <img src="assets/flow.svg" alt="Architecture: Outlook, bridge agent, routing engine, website, MCP server, AI assistants" width="100%">
+  <img src="assets/flow.svg" alt="Architecture: Outlook, bridge agent, routing engine, website, local and hosted MCP servers, AI assistants" width="100%">
 </p>
 
 1. **Bridge agent** reads Outlook locally through COM and walks every mail folder (Inbox subfolders and root-level folders).
 2. **Routing engine** treats each folder as a department. Emails inside a folder belong to it. Emails still in the Inbox are scored against rules learned from your filed mail, and stay under *Inbox* if nothing matches well enough.
 3. **Website** receives new and changed emails over HTTPS and shows one view per department.
-4. **MCP server** exposes the same engine to AI assistants.
+4. **MCP servers** let AI assistants use it. The local one reads Outlook on your PC. The hosted one, with OAuth sign-in and an inbox widget inside the chat, reads only the website's database.
 
 ## 🚀 Quick start
 
@@ -72,6 +72,7 @@ Then open **http://localhost:8000** and sign in with `admin` / `test123` (local 
 <summary><b>Troubleshooting</b></summary>
 
 - **"only one usage of each socket address"**: port 8000 is already in use, usually by an old dashboard window. Close it, or find it with `netstat -ano | findstr :8000` and stop it with `taskkill /PID <pid> /F`.
+- **"Fatal error in launcher: Unable to create process"**: a virtual environment was copied or the folder was renamed. Close the terminal (a stale `(.venv)` may still be active), delete the `.venv` folder, and run `.\run-local.bat` again. The scripts now rebuild a broken environment automatically.
 - **`Outlook.Application` / `pywintypes` errors**: Outlook is not running, or you are using the new Outlook.
 - **A security prompt appears**: allow access. If your IT policy blocks programmatic access to Outlook, the sync window shows the error.
 - **A folder should not be a department**: set `EXCLUDE_FOLDERS="Folder A,Folder B"`.
