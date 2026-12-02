@@ -52,7 +52,7 @@
 3. **Website** receives new and changed emails over HTTPS and shows one view per department.
 4. **MCP servers** let AI assistants use it. The local one reads Outlook on your PC. The hosted one, with OAuth sign-in and an inbox widget inside the chat, reads only the website's database.
 
-## 🚀 Quick start
+##  Quick start
 
 > **Requirements:** Windows, **classic** Outlook (the "new Outlook" has no COM interface), open and signed in, and Python 3.10 or newer.
 
@@ -93,7 +93,7 @@ Keep Outlook on the Windows PC and host the website anywhere you like.
 
 Put HTTPS in front of the website (for example a reverse proxy). The Windows PC only makes outgoing requests, so it never needs to be reachable from the internet.
 
-## 🤖 Use it from AI tools (MCP)
+##  Use it from AI tools (MCP)
 
 Add the server to **Claude Desktop** (`%APPDATA%\Claude\claude_desktop_config.json`). Use the virtual environment's Python so the dependencies are found:
 
@@ -146,7 +146,7 @@ Try asking: *"Sync my mailbox and show me what is new in Crew"* or *"Move the in
 
 **Security:** OAuth 2.1 with PKCE and dynamic client registration. Tokens are stored hashed and expire (1 hour, refresh up to 30 days). Two permissions: `mail:read` and `mail:route`. Each connection is limited to 60 calls a minute, reroutes are recorded in an `audit` table, and there are no delete or send tools. The static token is for private use by you, not for sharing.
 
-## 🎯 How routing works
+##  How routing works
 
 1. **Departments** are your Outlook folders. Names are cleaned (`__Crew` becomes *Crew*), and system folders such as Sent, Deleted, Junk and sync-issue folders are skipped. Folders with the same name get their parent in brackets, for example *Archive (Inbox)*.
 2. **Learning.** For each folder the most recent mail is analysed. Subject words that are common in one folder but rare in the others become that folder's keywords. A sender domain is kept when it appears often and mostly in that folder. Free mail domains such as gmail.com are ignored.
