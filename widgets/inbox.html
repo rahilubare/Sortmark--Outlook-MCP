@@ -18,7 +18,7 @@ select{grid-column:3;grid-row:1/3;max-width:148px;height:32px;padding:0 8px;bord
 /*__EXT_APPS_BUNDLE__*/
 const { App } = globalThis.ExtApps, $ = (i) => document.getElementById(i);
 const hue = (s) => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 360; return h };
-const app = new App({ name: "MailRouterInbox", version: "1.0.0" }, {}, { autoResize: true });
+const app = new App({ name: "SortmarkInbox", version: "1.0.0" }, {}, { autoResize: true });
 const theme = (c) => document.documentElement.classList.toggle("dark", c?.theme === "dark");
 function render(d) {
   $("h").textContent = (d.department || "All mail") + (d.query ? ` matching "${d.query}"` : "");

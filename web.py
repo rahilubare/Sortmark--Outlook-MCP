@@ -1,4 +1,4 @@
-"""MailRouter website. Run: uvicorn web:app --host 0.0.0.0 --port 8000  (put HTTPS in front of it)
+"""Sortmark website. Run: uvicorn web:app --host 0.0.0.0 --port 8000  (put HTTPS in front of it)
 Pages: /login      /app (needs sign-in)   API: /api/*   Bridge push: /api/ingest"""
 import base64, hashlib, hmac, os, secrets, time
 from collections import defaultdict
@@ -7,7 +7,7 @@ from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
 from pydantic import BaseModel
 import core, pages
 
-app = FastAPI(title="MailRouter", docs_url=None, redoc_url=None, openapi_url=None)
+app = FastAPI(title="Sortmark", docs_url=None, redoc_url=None, openapi_url=None)
 SECRET = (os.getenv("SESSION_SECRET") or secrets.token_hex(32)).encode()  # unset = sessions reset on restart
 TTL = 8 * 3600
 FAILS: dict[str, list[float]] = defaultdict(list)

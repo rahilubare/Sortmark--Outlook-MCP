@@ -1,4 +1,4 @@
-"""MailRouter pages: sign-in, dashboard, and the consent screen shown when an AI app connects.
+"""Sortmark pages: sign-in, dashboard, and the consent screen shown when an AI app connects.
 All email text is inserted with textContent (XSS-safe)."""
 import html, json
 
@@ -30,9 +30,9 @@ input:focus,select:focus{border-color:var(--ink3)}:focus-visible{outline:2px sol
 
 MARK = '<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M7 13c3-2 5 2 9 0s6-2 9 0M7 18c3-2 5 2 9 0s6-2 9 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
 HEAD = '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s</title><style>'
-BRAND = '<div class="brand">' + MARK + '<span>MailRouter</span></div>'
+BRAND = '<div class="brand">' + MARK + '<span>Sortmark</span></div>'
 
-LOGIN = (HEAD % "Sign in - MailRouter") + CSS + r"""</style>
+LOGIN = (HEAD % "Sign in - Sortmark") + CSS + r"""</style>
 <main class="auth"><form class="card" id="f">""" + BRAND + r"""<h1>Sign in</h1><p>See the mail routed to your department</p>
 <label for="u">Username</label><input type="text" id="u" autocomplete="username" required autofocus>
 <label for="p">Password</label><input type="password" id="p" autocomplete="current-password" required>
@@ -48,8 +48,8 @@ f.onsubmit=async e=>{e.preventDefault();err.classList.remove('on');b.disabled=tr
  b.disabled=false;b.textContent='Sign in'};
 </script></html>"""
 
-_CONSENT = (HEAD % "Connect to MailRouter") + CSS + r"""</style>
-<main class="auth"><form class="card" id="f">""" + BRAND + r"""<h1>Connect {{client}}</h1><p>{{client}} is asking to use your MailRouter account. It will be able to:</p>
+_CONSENT = (HEAD % "Connect to Sortmark") + CSS + r"""</style>
+<main class="auth"><form class="card" id="f">""" + BRAND + r"""<h1>Connect {{client}}</h1><p>{{client}} is asking to use your Sortmark account. It will be able to:</p>
 <ul><li>See your departments and search routed mail</li><li>Move emails between departments</li></ul>
 <p>Email text is shared with {{client}} when it uses these. It cannot delete or send mail.</p>
 <label for="u">Username</label><input type="text" id="u" autocomplete="username" required autofocus>
@@ -70,7 +70,7 @@ def consent_page(client: str) -> str: return _CONSENT.replace("{{client}}", html
 def message_page(title: str, body: str) -> str:
     return (HEAD % html.escape(title)) + CSS + '</style><main class="auth"><div class="card">' + BRAND + "<h1>" + html.escape(title) + "</h1><p>" + html.escape(body) + "</p></div></main></html>"
 
-APP = (HEAD % "MailRouter") + CSS + r"""
+APP = (HEAD % "Sortmark") + CSS + r"""
 .shell{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
 aside{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:24px;padding:20px 12px 16px;background:var(--surface);border-right:1px solid var(--line)}aside .brand{padding:0 8px}
 nav{flex:1;overflow:auto;display:flex;flex-direction:column;gap:2px}

@@ -3,7 +3,7 @@ from mcp.server.fastmcp import FastMCP
 from pydantic import Field
 import core
 
-mcp = FastMCP("outlook_router")
+mcp = FastMCP("sortmark")
 RO = {"readOnlyHint": True, "openWorldHint": True}
 
 @mcp.tool(annotations={"readOnlyHint": False, "idempotentHint": True, "openWorldHint": True})

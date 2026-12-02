@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 430" width="1050" height="430" role="img" aria-label="MailRouter architecture" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 430" width="1050" height="430" role="img" aria-label="Sortmark architecture" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
 <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#818cf8"/></marker></defs>
 <rect width="1050" height="430" rx="20" fill="#0f172a"/>
 <text x="30" y="40" font-size="14" font-weight="600" fill="#64748b" letter-spacing="2">HOW IT WORKS</text>

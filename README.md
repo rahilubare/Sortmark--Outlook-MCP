@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="MailRouter: Outlook folders to department inboxes to AI tools" width="100%">
+  <img src="assets/banner.svg" alt="Sortmark: Outlook folders to department inboxes to AI tools" width="100%">
 </p>
 
 <p align="center">
@@ -25,7 +25,7 @@
 ---
 
 <p align="center">
-  <img src="assets/dashboard.svg" alt="MailRouter dashboard preview (sample data)" width="90%">
+  <img src="assets/dashboard.svg" alt="Sortmark dashboard preview (sample data)" width="90%">
   <br><sub>Dashboard preview with sample data</sub>
 </p>
 
@@ -59,8 +59,8 @@
 Try everything on one PC:
 
 ```powershell
-git clone https://github.com/rahilubare/outlook-mcp-router.git
-cd outlook-mcp-router
+git clone https://github.com/rahilubare/sortmark.git
+cd sortmark
 .\run-local.bat
 ```
 
@@ -99,16 +99,16 @@ Add the server to **Claude Desktop** (`%APPDATA%\Claude\claude_desktop_config.js
 ```json
 {
   "mcpServers": {
-    "outlook_router": {
-      "command": "C:\\path\\to\\outlook-mcp-router\\.venv\\Scripts\\python.exe",
-      "args": ["C:\\path\\to\\outlook-mcp-router\\mcp_server.py"],
+    "sortmark": {
+      "command": "C:\\path\\to\\sortmark\\.venv\\Scripts\\python.exe",
+      "args": ["C:\\path\\to\\sortmark\\mcp_server.py"],
       "env": { "WEBSITE_URL": "https://mail.example.com", "INGEST_TOKEN": "change-me" }
     }
   }
 }
 ```
 
-For **Claude Code**: `claude mcp add outlook-router -- C:\path\to\outlook-mcp-router\.venv\Scripts\python.exe C:\path\to\outlook-mcp-router\mcp_server.py`
+For **Claude Code**: `claude mcp add sortmark -- C:\path\to\sortmark\.venv\Scripts\python.exe C:\path\to\sortmark\mcp_server.py`
 
 Other MCP clients (Cursor, VS Code and similar) accept the same command and arguments in their MCP settings.
 
@@ -132,9 +132,9 @@ Try asking: *"Sync my mailbox and show me what is new in Crew"* or *"Move the in
 
 1. Edit the values in `run-mcp.sh` (Linux) or `run-mcp.bat` (Windows), run it, and put it behind HTTPS on its own address, for example `https://mcp.example.com`.
 2. Connect a client:
-   - **claude.ai / ChatGPT:** add a custom connector with the URL `https://mcp.example.com/mcp`. A MailRouter sign-in page opens; sign in with your dashboard login and choose *Allow access*. Menu names change, so follow each app's current instructions for custom MCP connectors.
-   - **Claude Code:** `claude mcp add --transport http mailrouter https://mcp.example.com/mcp --header "Authorization: Bearer <MCP_STATIC_TOKEN>"`
-   - **Cursor:** `{"mcpServers": {"mailrouter": {"url": "https://mcp.example.com/mcp", "headers": {"Authorization": "Bearer <MCP_STATIC_TOKEN>"}}}}`
+   - **claude.ai / ChatGPT:** add a custom connector with the URL `https://mcp.example.com/mcp`. A Sortmark sign-in page opens; sign in with your dashboard login and choose *Allow access*. Menu names change, so follow each app's current instructions for custom MCP connectors.
+   - **Claude Code:** `claude mcp add --transport http sortmark https://mcp.example.com/mcp --header "Authorization: Bearer <MCP_STATIC_TOKEN>"`
+   - **Cursor:** `{"mcpServers": {"sortmark": {"url": "https://mcp.example.com/mcp", "headers": {"Authorization": "Bearer <MCP_STATIC_TOKEN>"}}}}`
 
 | Tool | What it does |
 |---|---|
@@ -188,7 +188,7 @@ Optional `custom_rules.json` for extra hints:
 ## 🗂️ Project structure
 
 ```
-outlook-mcp-router/
+sortmark/
 ├── core.py            # Outlook reader, folder discovery, learning, routing, sync, push
 ├── mcp_server.py      # MCP tools for local clients (stdio)
 ├── mcp_remote.py      # hosted MCP server: OAuth, tools, in-chat widget
